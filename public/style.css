@@ -1,0 +1,192 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #222;
+}
+
+header {
+    background-color: #1f3c88;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+nav {
+    background-color: white;
+    padding: 12px 20px;
+    border-bottom: 1px solid #ccc;
+}
+
+.nav-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: flex-start;
+    gap: 20px;
+}
+
+.nav-lista a {
+    text-decoration: none;
+    color: #1f3c88;
+    font-weight: bold;
+}
+
+.nav-lista a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.uvod,
+.info,
+.tablica-dio,
+.slika-dio {
+    background-color: white;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.sadrzaj {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.tablica-omotac {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+th,
+td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #d8e2f1;
+}
+
+.slika-dio {
+    text-align: center;
+}
+
+.responsive-slika {
+    width: 100%;
+    max-width: 300px;
+    opacity: 0.9;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.responsive-slika:hover {
+    opacity: 1;
+    transform: scale(1.03);
+}
+
+.gumb-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 14px;
+    background-color: #1f3c88;
+    color: white;
+    text-decoration: none;
+}
+
+.gumb-link:hover {
+    background-color: #163172;
+}
+
+footer {
+    background-color: #1f3c88;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+@media (max-width: 768px) {
+    .sadrzaj {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-lista {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+#filteri{
+    margin: 20px;
+}
+
+#filter-genre{
+    font-size: 15px;
+    margin-right: 50px;
+}
+
+option{
+    margin: 15px;
+}
+
+#rating-value{
+    margin-right: 50px;
+}
+
+#primijeni-filtere{
+    height: 20px;
+    font:15px;
+    background-color: #163172;
+    color: white;
+    border-radius: 10px;
+}
+
+#primijeni-filter:hover{
+    background-color:#1f3c88;
+}
+
+#playlista {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #f4f4f4;
+    border: 1px solid #ccc;
+}
+
+#playlista ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+#playlista li {
+    margin-bottom: 10px;
+}
+
+#playlista button,
+.dodaj-playlistu,
+.ukloni-pjesmu {
+    margin-left: 10px;
+    padding: 5px 8px;
+    background-color: #163172;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}

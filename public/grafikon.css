@@ -1,0 +1,239 @@
+:root {
+    --glavna-boja: #1f3c88;
+    --rock: #1e88e5;
+    --pop: #d97b7b;
+    --rnb: #7cb342;
+    --metal: #8e6bbd;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #222;
+}
+
+header {
+    background-color: #1f3c88;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+nav {
+    background-color: white;
+    padding: 12px 20px;
+    border-bottom: 1px solid #ccc;
+}
+
+.nav-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-lista a {
+    text-decoration: none;
+    color: #1f3c88;
+    font-weight: bold;
+}
+
+.nav-lista a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.graf-blok {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.pie-chart {
+    width: 220px;
+    height: 220px;
+    margin: 20px auto;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--rock) 0% 46%,
+        var(--pop) 46% 77%,
+        var(--rnb) 77% 92%,
+        var(--metal) 92% 100%
+    );
+    /* kad se stranica otvori, krug se rotira i povećava dok se pojavljuje */
+    animation: prikazi-pie 1.2s ease;
+}
+
+.legenda {
+    list-style: none;
+    padding: 0;
+    max-width: 220px;
+    margin: 20px auto 0 auto;
+}
+
+.legenda li {
+    margin-bottom: 10px;
+}
+
+.boja {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+}
+
+.rock {
+    background-color: var(--rock);
+}
+
+.pop {
+    background-color: var(--pop);
+}
+
+.rnb {
+    background-color: var(--rnb);
+}
+
+.metal {
+    background-color: var(--metal);
+}
+
+/* histogram */
+.histogram {
+    margin-top: 20px;
+}
+
+.red {
+    display: flex;
+    align-items: center;
+    margin-bottom: 14px;
+    gap: 10px;
+}
+
+.oznaka {
+    width: 90px;
+    font-weight: bold;
+}
+
+.traka-pozadina {
+    flex: 1;
+    height: 24px;
+    background-color: #ddd;
+}
+
+.traka {
+    height: 24px;
+    background-color: #1e88e5;
+}
+
+/* svaka traka ima završnu širinu i animaciju od 0 do te širine */
+.rock-sirina {
+    width: 60%;
+    animation: rast-rock 1.2s ease;
+}
+
+.pop-sirina {
+    width: 40%;
+    animation: rast-pop 1.2s ease;
+}
+
+.rnb-sirina {
+    width: 20%;
+    animation: rast-rnb 1.2s ease;
+}
+
+.metal-sirina {
+    width: 10%;
+    animation: rast-metal 1.2s ease;
+}
+
+footer {
+    background-color: #1f3c88;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* pie chart animacija */
+@keyframes prikazi-pie {
+    from {
+        opacity: 0;
+        transform: scale(0.8) rotate(-120deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* histogram animacije */
+@keyframes rast-rock {
+    from {
+        width: 0;
+    }
+    to {
+        width: 60%;
+    }
+}
+
+@keyframes rast-pop {
+    from {
+        width: 0;
+    }
+    to {
+        width: 40%;
+    }
+}
+
+@keyframes rast-rnb {
+    from {
+        width: 0;
+    }
+    to {
+        width: 20%;
+    }
+}
+
+@keyframes rast-metal {
+    from {
+        width: 0;
+    }
+    to {
+        width: 10%;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-lista {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .red {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .oznaka {
+        width: auto;
+    }
+
+    .traka-pozadina {
+        width: 100%;
+    }
+}
